@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="summary-box p-4 d-flex justify-content-between rounded-3 bg-primary mb-xl-0 mb-3">  
+            <div class="dash-icon d-flex justify-content-center align-items-center">
+                <i class="fa fa-chart-line fa-2x text-primary"></i>
+            </div>
+            <div>
+                <p class="mb-1 text-white-50">Suppliers</p>
+                <b class="fs-5 text-white">{{ suppliers }}</b>
+            </div>
+
+            <a href="suppliers.html" class="stretched-link"></a>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="summary-box p-4 d-flex justify-content-between rounded-3 bg-success mb-xl-0 mb-3">
+            <div class="dash-icon d-flex justify-content-center align-items-center">
+                <i class="fa fa-users fa-2x text-primary"></i>
+            </div>
+            <div>
+                <p class="mb-1 text-white-50">Customers</p>
+                <b class="fs-5 text-white">{{ customers }}</b>
+            </div>
+            <a href="#" class="stretched-link"></a>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="summary-box p-4 d-flex justify-content-between rounded-3 bg-info mb-xl-0 mb-3">
+            <div class="dash-icon d-flex justify-content-center align-items-center">
+                <i class="fa-solid fa-money-bill-1 fa-2x text-primary"></i>
+            </div>
+            <div>
+                <p class="mb-1 text-white">Purchase</p>
+                <b class="fs-5 text-white">Rs {{ purchase.purTotalPrice__sum }}</b>
+            </div>
+            <a href="purchaselist.html" class="stretched-link"></a>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="summary-box p-4 d-flex justify-content-between rounded-3 bg-warning mb-xl-0 mb-3">
+            <div class="dash-icon d-flex justify-content-center align-items-center">
+                <i class="fa-solid fa-hand-holding-dollar fa-2x text-primary"></i>
+            </div>
+            <div>
+                <p class="mb-1 text-white">Sales</p>
+                <b class="fs-5 text-white">Rs {{ sales.slmTotalPrice__sum }}</b>
+            </div>
+            <a href="saleslist.html" class="stretched-link"></a>
+        </div>
+    </div>
+</div>
+
+
+<div class="graph rounded my-5" style="-height: 250px;">
+    <!-- <h4 class="text-center py-3">Stock in inventory</h4> -->
+     <div class="">
+     <select onchange="filterChart()" id="catId" class="form-select ms-auto" name="Category_id" style="width: 300px;">
+        <option value="All">All</option>
+        {%for cat in category %}
+        <option value="{{ category.catName }}">{{ cat.catName }}</option>
+        {% endfor %}
+     </select>
+    </div>
+    <div id="chartContainer" style="height: 370px; width: 100% !important;"></div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 ">
+        <div class="card overflow-hidden recent-sales border-0 p-2 shadow">
+            <div class="table-responsive">  
+            <table class="table table-striped mb-0 ">
+                <tr>
+                    <th colspan="5" class="text-center fs-4 bg-primary text-white">Recent Sales</th>
+                </tr>
+                <tr>
+                    <th>Date</th>
+                    <th>Bill No</th>
+                    <th>Customer</th>
+                    <th>Stocks Sold</th>
+                    <th>Total Sold Price</th>
+                </tr>
+
+                {%for s in sal %}
+                <tr>
+                    <td><p class="mb-0 text-secondary" style="font-size: 12px;"> {{s.sales.slmDate}}  </p></td>
+                    <td>
+                        {{s.sales.slmBillNo}}
+
+                    </td>
+                    <td>{{s.sales.Customer.cstName}}</td>
+                    <td> {{s.total_qty.sldQty__sum}} </td>
+                    <td> {{s.sales.slmTotalPrice}} </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-6">
+        <div class="card overflow-hidden recent-sales  border-0 p-2 shadow">
+            <div class="table-responsive">
+            <table class="table table-striped  mb-0 ">
+                <tr>
+                    <th colspan="5" class="text-center fs-4 bg-primary text-white">Recent Purchase</th>
+                </tr>
+                <tr>
+                    <th>Date</th>
+                    <th>Bill No</th>
+                    <th> Suppliers </th>
+                    <th>Total Purchase Price</th>
+                    <th>#</th>
+                </tr>
+                {%for p in pData %}
+                <tr>
+                    <td><p class="mb-0 text-secondary" style="font-size: 12px;"> {{p.purchase.purDate}} </p></td>
+                    <td>
+                        {{p.purchase.BillNo}}
+                    </td>
+                    <td> {{p.purchase.Suppliers.supName}} </td>
+                    <td> {{p.purchase.purTotalPrice}} </td>
+                    <td><a href="{% url 'purchasebill' p.purchase.id %}">View Bill</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        </div>
+    </div>
+
+</div>
+<div id="chartContainer" style="height: 370px; width: 100%;"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<script>
+
+    {% comment %} var newMode = document.getElementById("changemode");
+
+    newMode.addEventListener("click",function(){
+        document.body.style.backgroundColor = "black";
+        document.getElementById("sidebar").style.backgroundColor = "grey";
+
+    }) {% endcomment %}
+     var dataPoints=[];
+     var stockList;
+$(document).ready(function(){
+   
+    $.ajax({
+        url:'/getStock/',
+        type:'GET',
+        dataType:'json',
+        success:function(response){
+            stockList=response['stockData'];
+            $.each(response['stockData'], function(index, value){
+                
+                dataPoints.push({label: value['itemName'], y: value['itemStock']});
+            });
+            console.log(stockList);
+            loadChart();
+        }
+    })
+});
+
+function filterChart(){
+    dataPoints=[];
+
+    var cat = $("#catId option:selected").text();
+    if(cat=="All")
+    {
+        $.each(stockList, function(index, value){
+                    
+            dataPoints.push({label: value['itemName'], y: value['itemStock']});
+        });
+    }
+    else{
+        var filterResult = stockList.filter(item => item.category==cat);
+        $.each(filterResult, function(index, value){
+                    
+            dataPoints.push({label: value['itemName'], y: value['itemStock']});
+        });
+    }
+    
+    loadChart();
+}
+
+  function loadChart(){
+    var chart = new CanvasJS.Chart("chartContainer", {
+        animationEnabled: true,
+        theme: "ligh9", // "light1", "light2", "dark1", "dark2" 
+        title:{
+            text: "Stock in inventory"
+        },
+        axisY: {
+            title: "Reserves(MMbbl)"
+        },
+        axisX: {
+            labelFontSize: 0,
+        },
+        data: [{        
+            type: "column",
+            showInLegend: true, 
+            legendMarkerColor: "grey",
+            legendText:false,
+            
+            legendText: "Inventory Graph",
+            dataPoints: dataPoints
+        }]
+    });
+    chart.render();
+  }
+    </script>
+
+{% endblock %}

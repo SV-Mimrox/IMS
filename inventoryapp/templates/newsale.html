@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">New Sale</h4>
+    <a href="saleslist.html" class="btn btn-secondary">Back</a>
+</div>
+
+
+<div class="card bg-theme">
+    <div class="card-body p-4">
+
+        <h5 class="mb-4">Customer Details</h5>
+        <form method="post">
+            {% csrf_token %}
+        <form>
+            <div class="mb-3">
+                <label class="form-label text-secondary mb-1 small">Customer</label>
+                <select class="form-select" name="customerId">
+                    {% for cst in customers %}
+                        <option value="{{ cst.id }}">{{ cst.cstName }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <hr class="bg-light mb-3">
+
+            <h5 class="mb-3">Product Details</h5>
+
+            <div id="form-container">
+                <div class="row mb-4 form-row">
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary mb-1 small">Name</label>
+                        <select class="form-select" name="inventory[0][name]" >
+                            {% for inv in inventory %}
+                                <option value="{{ inv.id }}">{{ inv.invName }} - Available Stock : {{ inv.invQuantity }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label text-secondary mb-1 small">Price Per Item</label>
+                        <input type="number" class="form-control" name="inventory[0][price]">
+                    </div>
+                    <div class="col-md-1">
+                        <label class="form-label text-secondary mb-1 small">Quantity</label>
+                        <input type="number" class="form-control" min="1" max="{{ inv.invQuantity}}"  value="1" name="inventory[0][quantity]">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label text-secondary mb-1 small">Price</label>
+                        <input type="number" class="form-control" name="inventory[0][total_price]">
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                        <label class="form-label text-secondary mb-1 small"> </label>
+                        <button class="btn btn-danger remove-row"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end">
+                <button type="button" id="add-more" class="btn btn-primary mt-3 mb-1">Add More</button>
+            </div>
+
+
+            <div>
+                <button type="submit" class="btn btn-success">Add to Sales</button>
+                <button class="btn btn-danger" type="reset">Reset</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let formContainer = document.getElementById("form-container");
+            let addMoreButton = document.getElementById("add-more");
+            // 
+
+
+             // Function to update max quantity based on selected product
+             function updateMaxQuantity(row) {
+                let productSelect = row.querySelector("select[name*='[name]']");
+                let quantityInput = row.querySelector("input[name*='[quantity]']");
+    
+                function setMaxQuantity() {
+                    let selectedOption = productSelect.options[productSelect.selectedIndex];
+                    let stockText = selectedOption.textContent.match(/Available Stock : (\d+)/);
+                    let availableStock = stockText ? parseInt(stockText[1]) : 1;
+    
+                    quantityInput.max = availableStock;
+                    quantityInput.value = Math.min(quantityInput.value, availableStock); // Ensure it doesn't exceed available stock
+                }
+    
+                productSelect.addEventListener("change", setMaxQuantity);
+                setMaxQuantity(); // Call function initially on page load
+            }
+            // calculate total price
+            function calculateTotalPrice(row) {
+                let priceInput = row.querySelector("input[name*='[price]']");
+                let quantityInput = row.querySelector("input[name*='[quantity]']");
+                let totalPriceInput = row.querySelector("input[name*='[total_price]']");
+        
+                let price = parseFloat(priceInput.value) || 0;
+                let quantity = parseInt(quantityInput.value) || 1;
+                let total = price * quantity;
+
+                totalPriceInput.value = total.toFixed(2); // Set total price with 2 decimal places
+            }
+        // calculate total price call on input change
+            function addEventListeners(row) {
+                let priceInput = row.querySelector("input[name*='[price]']");
+                let quantityInput = row.querySelector("input[name*='[quantity]']");
+        
+                priceInput.addEventListener("input", function () {
+                    calculateTotalPrice(row);
+                });
+        
+                quantityInput.addEventListener("input", function () {
+                    calculateTotalPrice(row);
+                });
+
+                updateMaxQuantity(row);
+            }
+
+            // Attach event listeners to existing rows
+document.querySelectorAll(".form-row").forEach(addEventListeners);
+    
+            addMoreButton.addEventListener("click", function () {
+                let formRows = document.querySelectorAll(".form-row");
+                let lastIndex = formRows.length;
+                let newRow = formRows[0].cloneNode(true);
+
+                // Update name attributes to maintain unique indexes
+                newRow.querySelectorAll("input, select").forEach(function (input) {
+                    if (input.name) {
+                        let nameParts = input.name.match(/\[(\d+)\]\[(.+?)\]/);
+                        if (nameParts) {
+                            console.log(nameParts);
+                            let fieldName = nameParts[2];
+                            input.name = `inventory[${lastIndex}][${fieldName}]`;
+                            input.value = ""; // Reset values for new row       
+                        }
+                    }
+                });
+
+                // Append new row
+                formContainer.appendChild(newRow);
+
+                addEventListeners(newRow);
+                // Add event listener for the new remove button
+                newRow.querySelector(".remove-row").addEventListener("click", function () {
+                    newRow.remove();
+                });
+            });
+
+            // Remove row event (for existing and future elements)
+            formContainer.addEventListener("click", function (event) {
+                if (event.target.closest(".remove-row")) {
+                    event.target.closest(".form-row").remove();
+                }
+            });
+        });
+
+
+        
+    </script>
+</div>
+
+{% endblock %}

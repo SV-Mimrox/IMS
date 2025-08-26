@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Purchase Bill</h4>
+    <a href="purchaselist.html" class="btn btn-secondary">Back</a>
+</div>
+
+
+<div class="card mb-4" id="printArea">
+    <div class="card-body p-4">
+        <h6 class="text-center text-secondary mb-3">TAX INVOICE - PURCHASE</h6>
+        <h4 class="text-center mb-4">Inventory Management System</h4>
+        <p><b>DEALERS IN</b> : Products</p>
+        <p><b>REGD ADDRESS</b> : 971 Center Street, Umatilla, OR 97882</p>
+        <p><b>EMAIL</b> : djangoims@mail.com</p>
+
+        <table class="table border table-bordered" width="100%">
+            <tr>
+                <th colspan="3" class="bg-light text-center py-3">GSTIN NO - 24EQECJ1852M2Z2</th>
+            </tr>
+            <tr>
+                <th>NAME OF CONSIGNEE / BUYER</th>
+                <th>Invoice No</th>
+                <td>{{ pData.BillNo }}</td>
+            </tr>
+            <tr>
+                <td>{{ pData.Suppliers.supName }}</td>
+                <th>Date</th>
+                <td>{{ pData.purDate }}</td>
+            </tr>
+            <tr>
+                <td rowspan="3">
+                    {{ pData.Suppliers.supAddress}}
+                </td>
+                <th>Eway No</th>
+                <td>-</td>
+            </tr>
+            <tr>
+
+                <th>VEH No</th>
+                <td>-</td>
+            </tr>
+            <tr>
+
+                <th>Destination</th>
+                <td>-</td>
+            </tr>
+            <tr>
+                <th>GSTIN No : {{ pData.Suppliers.supGstNo }}	</th>
+                <th>PO NO & DATE</th>
+                <td>
+                    <span>{{ pData.purPoNo }}</span><br>
+                    <span>{{ pData.purPoDate }}</span>
+                </td>
+            </tr>
+        </table>
+
+        <table class="table table-bordered">
+            <tr>
+                <th>SL</th>
+                <th>Inventory</th>
+                <th>HSN/SAC</th>
+                <th>Qty</th>
+                <th>RATE</th>
+                <th>Total Price</th>
+            </tr>
+            {% for i in pItems %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.Inventory.invName }}</td>
+                <td>-</td>
+                <td>{{ i.piQty }}</td>
+                <td>{{ i.piPrice }}</td>
+                <td>{{ i.piTotalPrice }}
+            </tr>
+            {% endfor %}
+
+           <tr class="table-primary">
+            <td colspan="5" class="text-end fw-bold">Total Amount</td>
+            <td class="fw-bold">{{ pData.purTotalPrice }}</td>
+           </tr>
+            <tr>
+                <td rowspan="3" colspan="2">
+                    <b>Bank Details</b>
+                    <p>Bank Name : {{ pData.Suppliers.supBankName }}</p>
+                    <p>AC NO : {{ pData.Suppliers.supBankAccountNo }}</p>
+                    <p> IFSC CODE - {{ pData.Suppliers.supBankIfscCode }}</p>
+                    <p>PH NO - 541-010-0400</p>
+                </td>
+                <td colspan="3" class="text-end fw-bold">CGST (9%)</td>
+                <td>{{ cgst }}</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="text-end fw-bold">SGST (9%)</td>
+                <td>{{ sgst }}</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="text-end fw-bold">Total Price</td>
+                <td>{{ total }}</td>
+            </tr>
+        </table>
+
+        {% comment %} <table class="table table-bordered">
+            <tr>
+                <td rowspan="6">
+                    <b>Bank Details</b>
+                    <p>Bank Name : {{ pData.Suppliers.supBankName }}</p>
+                    <p>WestView Bank</p>
+                    <p>AC NO : {{ pData.Suppliers.supBankAccountNo }}</p>
+                    <p>IFSC CODE - {{ pData.Suppliers.supBankIfscCode }}</p>
+                    <p>CS BRANCH</p>
+                    <p>PH NO - 541-010-0400</p>
+                </td>
+                <th>
+                    CGST @ 2.5%
+                </th>
+                <td>
+                    -
+                </td>
+            </tr>
+            <tr>
+
+                <th>
+                    CGST @ 2.5%
+                </th>
+                <td>
+                    -
+                </td>
+            </tr>
+            <tr>
+               
+                <th>
+                    CGST @ 2.5%
+                </th>
+                <td>
+                    -
+                </td>
+            </tr>
+            <tr>
+
+                <th>
+                    CGST @ 2.5%
+                </th>
+                <td>
+                    -
+                </td>
+            </tr>
+            <tr>
+               
+                <th>
+                    CGST @ 2.5%
+                </th>
+                <td>
+                    -
+                </td>
+            </tr>
+            <tr>
+
+                <th>
+                    CGST @ 2.5%
+                </th>
+                <td>
+                    -
+                </td>
+            </tr>
+        </table> {% endcomment %}
+
+        <p class="text-end mb-5"><b>For Company</b></p>
+        <p class="text-end"><b>Signature</b></p>
+    </div>
+</div>
+
+
+<div class="text-center">
+    <button class="btn btn-primary" onclick="printpage('printArea')">Print</button>
+    <button class="btn btn-success">Save Drafts</button>
+    <button class="btn btn-secondary">Go Back</button>
+</div>
+
+<script>
+    function printpage(divName) {
+        var printContents = document.getElementById(divName).innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+    </script>
+{% endblock %}

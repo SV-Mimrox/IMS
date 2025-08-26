@@ -1,0 +1,42 @@
+body {
+    background-color: #f8f9fa;
+    height: 100vh;
+}
+
+.login-container {
+    width: 450px;
+    max-width: 100%;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #F8F6FF;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px hsl(0, 2%, 68%,0.7);
+}
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.form-check-label {
+    font-weight: normal;
+}
+.btn-primary {
+    width: 100%;
+}
+.signup-link, .forgot-password-link {
+    text-align: center;
+    margin-top: 15px;
+}
+.signup-link a, .forgot-password-link a {
+    color: #007bff;
+    text-decoration: none;
+}
+.signup-link a:hover, .forgot-password-link a:hover {
+    text-decoration: underline;
+}
+.new-account{
+    text-align: center;
+}
+.sign-in{
+    color: white;
+    background-color: #3b6a99;
+}

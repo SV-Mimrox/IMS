@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Edit Customer</h4>
+    <a href="suppliers.html" class="btn btn-secondary">Back</a>
+</div>
+
+
+<div class="card">
+    <div class="card-body p-4">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label text-secondary mb-1 small">Name</label>
+                <input type="text" name="cstName" class="form-control" value="{{customer.cstName}}">
+            </div>
+
+            <div class="d-flex gap-3">
+                <div class="mb-4 flex-grow-1">
+                    <label class="form-label text-secondary mb-1 small">Phone No</label>
+                    <input type="number"  name="cstContact" class="form-control"  value="{{customer.cstContact}}">
+                </div>
+
+                <div class="mb-4 flex-grow-1">
+                    <label class="form-label text-secondary mb-1 small">Email Id</label>
+                    <input type="email" name="cstEmail" class="form-control" value="{{customer.cstEmail}}">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-secondary mb-1 small">Address</label>
+                <textarea class="form-control" name="cstAddress" rows="4" value="">{{customer.cstAddress}}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-secondary mb-1 small">GSTIN No</label>
+                <input type="text" class="form-control" name="cstGstNo" value="{{customer.cstGstNo}}">
+            </div>
+
+            <div>
+                <button type="submit" class="btn btn-success">Edit Supplier</button>
+                <button class="btn btn-danger" type="reset">Reset</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

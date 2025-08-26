@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+{% load static %}
+{% load crispy_forms_tags %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <link rel="stylesheet" href="{% static 'admin/css/bootstrap.min.css' %}">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">  
+    <link href="{% static 'admin/css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container-fluid">
+    <div class="dashaboard">
+        <div class="row">
+        <div class="col-md-2 px-0">
+            <div class="sidebar py-5 " id="sidebar">
+
+                <button class="btn-close position-absolute close-icon" style="right: 15px;top: 15px;"></button>
+                <img src="{% static 'admin/images/New_logo12.png' %}" class="img-fluid d-block mx-auto mb-5" width="80" alt="">
+
+                <div class="d-flex align-items-center gap-4 mb-3 px-3">
+                    <img src="{{ request.session.image}}" class="rounded-circle" width="50" alt="">
+                    <div>
+                        <h6 class="mb-0 small"> {{ request.session.name }}  </h6> 
+                        <span class="text-secondary small">Admin</span>
+                    </div>
+
+                </div>
+
+
+                <ul class="list-unstyled menu pe-5">
+                    <li><a href="{% url 'dashboard'%}" class="{% if request.path == '/dashboard/' %}active{% endif %}"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                    <li><a href="{% url 'category' %}" 
+                        class="{% if request.path == '/category/' or request.path == '/addcategory/' or '/editcategory/' in request.path  %}active{% endif %}"><i class="fa-solid fa-layer-group"></i>Category</a></li>
+
+                    <li><a href="{% url 'inventory'%}" 
+                        class="{% if request.path == '/inventory/' or request.path == '/addinventory/' or '/editinventory/' in request.path %}active {% endif %}"><i class="fa-solid fa-cart-flatbed"></i> Inventory </a></li>
+
+
+                    <li>
+                        <a href="{% url 'suppliers'%}"
+                        class="{% if request.path == '/suppliers/' or request.path == '/addsupplier/' or 'editsupplier' in request.path %}active {% endif %}"><i class="fa-solid fa-boxes-packing"></i> Suppliers </a>
+                        <!-- <ul class="submenu collapse list-unstyled bg-white px-3 py-2" id="submenu">
+                            <li><a href="suppliers.html" class="pb-1 text-secondary">Supplier List</a></li>
+                            <li><a href="addsupplier.html" class="pb-0 text-secondary">New Supplier</a></li>
+                        </ul> -->
+                    </li>
+
+                    <li>
+                        <a href="{% url 'customer'%}"
+                        class="{% if request.path == '/customer/' or request.path == '/addcustomer/' or 'editcustomer' in request.path %}active {% endif %}"><i class="fa-solid fa-boxes-packing"></i> Customer </a>
+                        <!-- <ul class="submenu collapse list-unstyled bg-white px-3 py-2" id="submenu">
+                            <li><a href="suppliers.html" class="pb-1 text-secondary">Supplier List</a></li>
+                            <li><a href="addsupplier.html" class="pb-0 text-secondary">New Supplier</a></li>
+                        </ul> -->
+                    </li>
+
+
+                    <li><a href="{% url 'purchaselist'%}"class="{% if request.path == '/purchaselist/' or request.path == '/newpurchase/' %}active{% endif %}"><i class="fa-solid fa-cart-shopping"></i> Purchase</a></li>
+
+
+                    <li class="">
+                        <a href="{% url 'saleslist'%}" class="{% if request.path == '/saleslist/' or request.path == '/newsale/'   %}active
+                        {% endif %}">
+                        <span class="img-icon">
+                        <img src="{% static 'admin/images/Sales.svg' %}" class="" style="object-fit: contain;width: 30px;height: 30px;padding: 5px"  alt="">
+                        </span>
+                         Sales</a></li>
+
+                </ul>
+
+            </div>  
+        </div>
+    
+        <div class="col-md-10 px-0 right-block">
+                <nav class="navbar navbar-expand-lg align-items-center header shadow-sm">
+                    <div class="container-fluid ">
+                      <a class="navbar-brand tgl-icon" href="#">
+                        <i class="fa-solid fa-bars"></i>
+                      </a>
+
+                      <form class="d-flex me-auto" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                      </form>
+
+                      {% comment %} <button id="changemode">Dark Mode</button> {% endcomment %}
+                      <div class="dropdown">
+                        <button class="btn bg-transparent dropdown-toggle d-flex align-items-center gap-3 px-3" type="button" data-bs-toggle="dropdown" aria-expanded="">
+                            <img src="{{ request.session.image}}"  class="rounded-circle" style="width: 40px; height: 40px" alt="">
+                            <h6 class="mb-0 small">{{ request.session.name }}</h6>
+                        </button>
+                        <ul class="dropdown-menu">
+                          <li><a class="dropdown-item" href="{% url 'profile'%}">My Profile</a></li>
+                          <li><a class="dropdown-item" href="#">Settings</a></li>
+                          <li><a href="/logout" class="dropdown-item" href="#">Logout</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </nav>
+                  
+                  <div class="content p-md-4 p-3">
+
+                   {% block content %}
+                   {% endblock %}
+
+                  </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="{% static 'admin/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $(".tgl-icon").click(function(){
+                $(".sidebar").toggleClass("active");
+                $(".right-block").toggleClass("fullwidth");
+            })
+            $(".close-icon").click(function(){
+                $(".sidebar").toggleClass("active");
+            })
+        })
+    </script>
+
+</body>
+</html>     

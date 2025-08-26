@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="content p-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0">Sale Bill</h4>
+        <a href="purchaselist.html" class="btn btn-secondary">Back</a>
+    </div>
+
+
+    <div class="card mb-4" id="printArea">
+        <div class="card-body p-4">
+            <h6 class="text-center text-secondary mb-3">TAX INVOICE - SALES</h6>
+            <h4 class="text-center mb-4">Inventory Management System</h4>
+            <p><b>DEALERS IN</b> : Products</p>
+            <p><b>REGD ADDRESS</b> : 971 Center Street, Umatilla, OR 97882</p>
+            <p><b>EMAIL</b> : djangoims@mail.com</p>
+
+            <table class="table border table-bordered" width="100%">
+                <tr>
+                    <th colspan="3" class="bg-light text-center py-3">GSTIN NO - 24LUATO7211I5Z4</th>
+                </tr>
+                <tr>
+                    <th>NAME OF CONSIGNEE / BUYER</th>
+                    <th>Invoice No</th>
+                    <td> {{ sData.slmBillNo }} </td>
+                </tr>
+                <tr>
+                    <td> {{sData.Customer.cstName}}</td>
+                    <th>Date</th>
+                    <td>{{ sData.slmDate }}</td>
+                </tr>
+                <tr>
+                    <td rowspan="3">{{sData.Customer.cstAddress}}</td>
+                    <th>Eway No</th>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    
+                    <th>VEH No</th>
+                    <td>-</td>
+                </tr>
+                <tr>
+
+                    <th>Destination</th>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th>GSTIN No : {{sData.Customer.cstGstNo}}	</th>
+                    <th>PO NO & DATE</th>
+                    <td></td>
+                </tr>
+            </table>
+
+            <table class="table table-bordered">
+                <tr>
+                    <th>SL</th>
+                    <th>GOODS</th>
+                    <th>HSN/SAC</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Total Amount</th>
+                    
+                </tr>
+                {% for s in sItems %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{s.Inventory.invName}}</td>    
+                    <td></td>
+                    <td>{{s.sldQty}}</td>
+                    <td>{{s.sldPrice}}</td>
+                    <td>{{s.sldTotalPrice}}</td>
+
+                </tr>
+                {% endfor %}
+
+                <tr class="table-primary">
+                    <td colspan="5" class="text-end fw-bold">Total Amount</td>
+                    <td class="fw-bold">{{sData.slmTotalPrice}}</td>
+                   </tr>
+
+                <tr>
+                    <td rowspan="3" colspan="3">
+                        <b>Bank Details</b>
+                        <p>Bank Name : {{ pData.Suppliers.supBankName }}</p>
+                        <p>AC NO : {{ pData.Suppliers.supBankAccountNo }}</p>
+                        <p> IFSC CODE - {{ pData.Suppliers.supBankIfscCode }}</p>
+                        <p>PH NO - 541-010-0400</p>
+                    </td>
+
+                    <td colspan="2" class="text-end fw-bold">CGST (9%)</td>
+                    <td>{{ cgst }}</td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="text-end fw-bold">SGST (9%)</td>
+                    <td>{{ sgst }}</td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="text-end fw-bold">Total Price</td>
+                    <td>{{ total }}</td>
+                </tr>
+
+            </table>
+
+            {% comment %} <table class="table table-bordered">
+                <tr>
+                    <td rowspan="6">
+                        <b>Bank Details</b>
+                        <p>CodeAstro</p>
+                        <p>WestView Bank</p>
+                        <p>AC NO-54A7 6S31 4T85 0RO3</p>
+                        <p>IFSC CODE - ABCD 010 0110</p>
+                        <p>CS BRANCH</p>
+                        <p>PH NO - 541-010-0400</p>
+                    </td>
+                    <th>
+                        CGST @ 2.5%
+                    </th>
+                    <td>
+                        -
+                    </td>
+                </tr>
+                <tr>
+
+                    <th>
+                        CGST @ 2.5%
+                    </th>
+                    <td>
+                        -
+                    </td>
+                </tr>
+                <tr>
+                   
+                    <th>
+                        CGST @ 2.5%
+                    </th>
+                    <td>
+                        -
+                    </td>
+                </tr>
+                <tr>
+                   
+                    <th>
+                        CGST @ 2.5%
+                    </th>
+                    <td>
+                        -
+                    </td>
+                </tr>
+                <tr>
+                   
+                    <th>
+                        CGST @ 2.5%
+                    </th>
+                    <td>
+                        -
+                    </td>
+                </tr>
+                <tr>
+                   
+                    <th>
+                        CGST @ 2.5%
+                    </th>
+                    <td>
+                        -
+                    </td>
+                </tr>
+            </table> {% endcomment %}
+
+            <p class="text-end mb-5"><b>For Company</b></p>
+            <p class="text-end"><b>Signature</b></p>
+        </div>
+    </div>
+
+
+    <div class="text-center">
+        <button class="btn btn-primary" onclick="printpage('printArea')">Print</button>
+        <button class="btn btn-success">Save Drafts</button>
+        <button class="btn btn-secondary">Go Back</button>
+    </div>
+  </div>
+  <script>
+    function printpage(divName) {
+        var printContents = document.getElementById(divName).innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+    </script>
+  {% endblock %}

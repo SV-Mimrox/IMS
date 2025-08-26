@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap');
+/*body{
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+}
+
+/*****Login Form******/
+
+/*.login-form{
+    max-width: 400px;
+    padding: 30px;
+    background-color: #8a8a8a;
+    border-radius: 12px;
+
+    /* background-color: #f0f0f0;
+    padding: 25px;
+    margin: 100px auto;
+    border-radius: 10px; */
+/*}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    font-family: 'Arial', sans-serif;
+}
+
+/***** Login Form ******/
+
+body{
+    font-family: "Heebo", serif;
+}
+
+
+.bg-theme{
+    background-color: #F8F6FF !important;
+}
+
+.card .form-control,
+.card .form-select{
+    padding: 12px;
+}
+
+.login-form {
+    max-width: 450px;
+    width: 100%;
+    padding: 40px;
+    background: rgba(72, 43, 43, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.login-form img {
+    margin-bottom: 20px;
+}
+
+.login-form .form-control {
+    background: rgba(255, 255, 255, 0.9); /* Light background for better visibility */
+    border: 1px solid rgba(0, 0, 0, 0.2); /* Darker border for contrast */
+    color: #000; /* Dark text color */
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.login-form .form-control:focus {
+    background: rgba(255, 255, 255, 1); /* Solid white background on focus */
+    border-color: #007bff; /* Blue border on focus */
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.5); /* Glow effect on focus */
+    color: #000; /* Dark text color */
+}
+
+.login-form .form-label {
+    color: #fff;
+    font-weight: 500;
+}
+
+.login-form .btn-primary {
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.login-form .btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.login-form a {
+    color: #fff;
+    transition: color 0.3s ease;
+}
+
+.login-form a:hover {
+    color: #007bff;
+    text-decoration: none;
+}
+
+
+/*****Dashboard Home*******/
+.sidebar{
+    -border: 1px solid red;
+    background-color: #F8F6FF;
+    height: 100vh;position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 250px;
+    transition: 0.5s linear;
+    box-shadow: 3px 0px 2px #f0f0f0;
+    z-index: 9;
+    
+    
+}
+
+.sidebar .menu li a{
+    -border: 1px solid red;
+    display: block;
+    padding-block: 10px;
+    padding-inline: 15px;
+    text-decoration: none;
+    color: #333;font-weight: 600;margin-bottom: 10px;
+    border-left: 2px solid transparent;
+}
+.sidebar .menu li a i,
+.sidebar .menu li a .img-icon{
+    margin-right: 5px;
+    -border: 1px solid red;
+    width: 35px;height: 35px;
+    text-align: center;line-height: 35px;border-radius: 50px;
+    background-color: #fff;
+    display: inline-block;
+}
+
+.sidebar .menu li a.active,
+.sidebar .menu li a:hover{
+    background-color: #fff;
+    border-radius: 0 50px 50px 0;
+    border-left: 3px solid blue;
+    color: blue;
+}
+
+
+/*****header*****/
+.header{
+    background-color: #fff;
+}
+
+.summary-box{
+    background-color: #f3f6f9;
+    position: relative;
+}
+
+
+.recent-sales tr th,
+.list-table tr th{
+    padding: 15px;font-size: 14px;
+    text-align: left;
+
+}
+.list-table{
+    -border: 1px solid red;
+    border-radius: 10px;overflow: hidden;
+    box-shadow: 0 2px 5px #ddd;
+    
+}
+.list-table tr th{
+    background-color: #6C7AE0;
+    color: #fff;padding-block: 20px ;
+}
+.recent-sales tr td,
+.list-table tr td{
+    vertical-align: middle;
+    padding: 8px 15px;
+}
+td,th{
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.list-table tr:nth-child(odd) td{
+    background-color: #F8F6FF;
+    -border-color: #f0f0f0;
+}
+.list-table tr th:last-child,
+.list-table tr td:last-child{
+    text-align: right;
+    -border: 1px solid red !important;
+}
+
+
+.dash-icon{
+    -border: 1px solid red;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 0;
+}
+
+.sidebar.active{
+    margin-left: -250px;
+}
+
+.right-block{
+    transition: 0.5s linear;
+}
+
+.right-block.fullwidth{
+    width: calc(100% - 5px);
+    margin-left: -250px;
+    transition: 0.5s linear;
+}
+
+.close-icon{
+    display: none;
+}
+
+#chartContainer canvas{
+    -border: 2px solid red;
+    width: 100% !important;
+}
+@media(max-width:767px){
+.sidebar{
+    margin-left: -250px;
+    box-shadow: 0 2px 3px silver;
+}
+.sidebar.active{
+    margin-left: 0px;
+}
+.right-block.fullwidth{
+    margin-left: 0px;
+}
+.close-icon{
+    display: block;
+}
+
+}
